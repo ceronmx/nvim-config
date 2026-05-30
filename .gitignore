@@ -1,0 +1,19 @@
+# Neovim / Vim
+*.swp
+*.swo
+*.swn
+*.bak
+Session.vim
+.netrw*
+undo/
+tags
+doc/tags
+
+# MacOS
+.DS_Store
+
+# Logs & Temp
+*.log
+debug/
+.repro/
+.tests/
