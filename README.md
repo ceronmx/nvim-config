@@ -14,7 +14,7 @@ To recreate this configuration on a new machine:
 1. **Prerequisites:** Install [Neovim (0.10+)](https://github.com/neovim/neovim/releases), [Git](https://git-scm.com/), [Ripgrep](https://github.com/BurntSushi/ripgrep), and a [Nerd Font](https://www.nerdfonts.com/).
 2. **Clone:** 
    ```bash
-   git clone <your-repo-url> ~/.config/nvim
+   git clone https://github.com/ceronmx/nvim-config.git ~/.config/nvim
    ```
 3. **Install:** Open `nvim`. Plugins will download and install automatically.
 4. **Extras:** Run `:Mason` inside Neovim to install specific language servers or debuggers.
