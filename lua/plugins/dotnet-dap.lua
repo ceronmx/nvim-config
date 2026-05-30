@@ -1,6 +1,7 @@
 return {
   {
     "theHamsta/nvim-dap-virtual-text",
+    dependencies = { "mfussenegger/nvim-dap", "nvim-treesitter/nvim-treesitter" },
     opts = {
       enabled = true,
       enabled_commands = true,
@@ -13,9 +14,9 @@ return {
       clear_on_continue = false,
       display_callback = function(variable, buf, stackframe, node, options)
         if options.virt_text_pos == "inline" then
-          return " = " .. variable.value
+          return " = " .. variable.value:gsub("%s+", " ")
         else
-          return variable.name .. " = " .. variable.value
+          return variable.name .. " = " .. variable.value:gsub("%s+", " ")
         end
       end,
       virt_text_pos = vim.fn.has("nvim-0.10") == 1 and "inline" or "eol",
@@ -186,6 +187,7 @@ return {
       vim.keymap.set("n", "<leader>dr", dap.repl.open, { desc = "Debug: Open REPL" })
       vim.keymap.set("n", "<leader>dl", dap.run_last, { desc = "Debug: Run Last" })
       vim.keymap.set("n", "<leader>q", dap.terminate, { desc = "Debug: Terminate" })
+      vim.keymap.set("n", "<leader>gj", dap.goto_, { desc = "Debug: Jump to Cursor" })
 
       -- Inline variable viewing using widgets
       vim.keymap.set({ "n", "v" }, "<leader>dh", function()
@@ -219,5 +221,13 @@ return {
       vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "LSP: Previous Diagnostic" })
       vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "LSP: Next Diagnostic" })
     end,
+  },
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        omnisharp = { enabled = false },
+      },
+    },
   },
 }
